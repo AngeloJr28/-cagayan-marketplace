@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cagayan Province Marketplace</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-mesh"></div>
+
+  <header id="main-nav" class="hidden glass-panel nav-fixed">
+    <div class="logo" onclick="app.navigate('home')">Cagayan Province</div>
+    <nav><ul class="nav-links" id="dynamic-nav-links"></ul></nav>
+  </header>
+
+  <main>
+    <section id="page-login" class="page active-page">
+      <div class="auth-container glass-panel">
+        <h2 class="title-minimal mb-sm">Welcome</h2>
+        <p class="subtitle-minimal mb-lg">Log in to explore local Cagayan crafts.</p>
+        
+        <form id="login-form">
+          <div class="input-group">
+            <input type="text" id="login-username" placeholder="Username or Email" required>
+          </div>
+          <div class="input-group">
+            <input type="password" id="login-password" placeholder="Password" required>
+          </div>
+          <button type="submit" class="btn-primary w-100 mt-md">Log In</button>
+        </form>
+        <div class="mt-md text-center" style="font-size: 0.75rem; color: #64748b;">
+          *New usernames automatically create a Buyer account.<br>
+          *Admin: admin@cagayan.com / admin123
+        </div>
+      </div>
+    </section>
+
+    <section id="page-home" class="page hidden">
+      <div class="max-w-1000 mx-auto" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        
+        <div class="glass-panel p-lg text-center mt-sm">
+      <div class="max-w-1000 mx-auto" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        <div class="glass-panel p-lg text-center">
+          <h3 class="title-minimal mb-sm">Select District</h3>
+          <p class="subtitle-minimal mb-md">Click a region on the map to filter products.</p>
+          <div class="map-wrapper mx-auto" style="max-width: 320px;">
+            <svg id="interactive-map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500">
+  <path class="district-shape" data-district="1" data-name="District 1 (Coastal)" id="district-1" fill="#7ACB3A" stroke="#000" cursor="pointer" d="M385.34,428.34c0,0,1.35,-4.84,0.71,-7.9c-0.55,-2.68,-3.44,-5.98,-4.91,-9.2c-0.92,-2,-0.76,-3.21,-0.75,-4.84c0.01,-3.02,0.44,-6.44,1.38,-9.3c1.19,-3.61,2.95,-6.68,3.01,-10.62c0.03,-1.88,-0.6,-4.84,-1.01,-7.4c-0.45,-2.79,0.19,-6.04,-0.26,-8.28c-0.56,-2.76,-1.34,-3.95,-1.65,-5.57c-0.47,-2.49,-0.14,-5.93,-0.32,-9.14c-0.29,-5.34,-1.49,-5.38,-1.14,-8.77c0.29,-2.78,3.31,-6.13,4.43,-9.92c2.18,-7.35,2.31,-11.77,4.47,-15.13c2.18,-3.21,7.67,-3.07,11.4,-6.47c1.39,-1.27,1.81,-3.44,3.19,-5.47c1.35,-1.99,4.28,-4.05,5.58,-6.17c3.42,-5.62,4.68,-10.96,4.68,-10.96c0,0,3.21,-6.19,5.26,-13.04c1.53,-5.14,1.99,-10.53,2.25,-14.62c0.24,-3.62,0.53,-6.86,-1.45,-10.78c-3.08,-6.11,-8.49,-11.09,-8.49,-11.09c0,0,-5.72,-3.16,-8.55,-5.43c-1.92,-1.54,-4.01,-2.95,-5.58,-5.62c-0.69,-1.17,-2.32,-3.02,-3.46,-5.25c-1.33,-2.62,-2.24,-5.64,-4,-6.78c-3.83,-2.49,-8.15,0.48,-8.15,0.48c0,0,-4.01,2.18,-5.47,4.19c-1.16,1.58,-1.87,5.24,-2.28,9.04c-0.24,2.2,0,4.77,-0.64,6.19c-3.22,5.35,-5.39,5.03,-7.56,7.4c-1.77,1.74,-2.73,5.57,-5.01,8.18c-1.8,2.06,-4.85,2.86,-6.7,4.68c-3.48,3.44,-4.05,7.07,-7.5,10.14c-3.52,3.13,-7.18,4.88,-10.99,5.53c-8.11,1.37,-19.87,2.49,-30.41,0.5c-6.47,-1.22,-12.51,-3.22,-17.62,-5.74c-5.76,-2.85,-8.53,-2.55,-12.93,-2.39c-4.87,0.17,-10.26,-0.96,-16.69,-1.71c-7.29,-0.85,-15.41,-1.04,-21.41,-1.91c-6.45,-0.93,-7,-1.69,-10.51,-2.5c-7.64,-1.77,-22.95,-5.18,-22.95,-5.18c0,0,0.96,13.41,0.14,20.02c-0.79,6.33,-4.36,18.08,-4.36,18.08c0,0,13.88,-2.88,16.47,-2.77c0.7,0.03,3.35,-0.23,3.21,2.55c-0.24,4.81,1.3,8.47,3.09,12.3c0.81,1.73,3.21,2.08,3.37,4.63c0.1,1.57,-1.5,3.7,-2.54,5.88c-0.93,1.96,-0.66,2.83,-1.34,4.1c-1.01,1.88,-2.87,2.59,-4.58,4.81c-1.12,1.45,-1.76,3.67,-2.94,5.19c-1.77,2.28,-4.42,3.69,-5.97,5.47c-2.47,2.84,-3.41,5.49,-3.12,5.55c0.79,0.16,33.17,0.16,33.17,0.16c0,0,0.28,5.58,-0.17,8.71c-0.48,3.35,-3.85,8.13,-5.57,12.27c-1.85,4.47,-2.55,5.69,-2.86,8.75c-0.35,3.52,-0.44,6.77,1.21,10.54c1.39,3.18,5.47,3.39,5.55,3.39c0.05,0,0.1,2.18,-1.04,5.85c-1.81,5.85,-5.39,14.54,-7.31,19.37c-0.86,2.15,-1.47,3.32,-1.5,3.32c-0.08,0,9.95,2.61,16.75,2.17c6.21,-0.4,6.41,-1.33,9.03,-3.17c2.02,-1.42,3.55,-4.85,5.93,-5.92c1.76,-0.79,3.51,-0.98,5.2,-0.29c2.65,1.09,5.49,2.26,8.11,2.3c1.91,0.02,4.55,0.21,6.81,0.34c3.58,0.2,6.63,-0.16,9.85,0.02c3.65,0.21,6.96,-0.79,7.73,1.38c0.78,2.19,0.51,5.92,-0.26,8.88c-0.89,3.44,-2.38,5.98,-2.38,5.98l92.33,0.63l0,0ZM377.93,209.43c0,0,-2.65,-2,-4.17,-1.74c-1.45,0.25,-4.28,-0.42,-6.46,2.26c-2.18,2.68,-3.18,5.87,-3.43,9.55c-0.11,1.62,1.11,3.85,3.45,3.91c2.7,0.06,7.15,-2.31,7.15,-2.31c0,0,6.67,-4.08,6.5,-6.92c-0.12,-1.98,-3.03,-4.74,-3.03,-4.74ZM163.78,155.84c0,0,-2.26,3.34,-3.88,6.49c-1.14,2.22,-1.83,4.57,-1.81,4.64c0.02,0.08,0.43,1.81,1.29,2.06c1.03,0.31,2.55,-0.85,2.52,-0.73c-0.04,0.17,3.11,-1.55,3.96,-7.15c0.27,-1.75,-2.08,-5.31,-2.08,-5.31ZM181.57,155.94c0,0,-4.35,0.42,-7.6,1.54c-2.32,0.8,-3.86,2.42,-3.86,2.4c0,0,-1.91,3.8,-1.2,6.15c0.5,1.67,2.36,1.65,3.7,2.11c3.61,1.23,5.69,2.65,11.33,1.59c4.34,-0.81,5.18,-1.8,8.95,-1.9c3.05,-0.08,5.37,-0.98,10.21,-0.34c2.97,0.39,6.29,2.39,8.56,2.43c2.16,0.05,3.25,0.46,6.45,-0.52c3.19,-0.98,3.64,-2.38,6.2,-3.46c3.15,-1.33,8.84,-1.09,10.93,-3.61c1.5,-1.8,-1.73,-4.56,-3.36,-5.19c-1.83,-0.71,-3.99,0.28,-5.9,0.21c-2.42,0.63,-6.67,-2.16,-6.67,-2.16c0,0,-3.53,-2.21,-6.75,-2.42c-2.19,-0.14,-4.3,2.76,-5.94,3.05c-2.02,0.36,-5.31,1.18,-5.31,1.18l-19.75,0.62l0,0Z" />
+  <path class="district-shape" data-district="2" data-name="District 2 (Northwest)" id="district-2" fill="#FFF407" stroke="#000" cursor="pointer" d="M172.75,445.94c0,0,4.23,-1.94,6.09,-3.08c2.25,-1.37,5.63,-3.73,5.63,-3.73c0,0,8.68,5.07,12.52,8.43c2.63,2.29,5.08,5.05,7.66,7.47c1.2,1.12,2.18,2.41,3.65,3.12c2.27,1.09,5.61,1.01,8.88,1.34c4.78,0.49,9.31,1.08,9.31,1.08c0,0,-0.21,-2.12,-0.77,-4.44c-0.41,-1.69,-1.37,-3.47,-0.77,-4.62c1.39,-2.65,5.36,-1.91,8.12,-3.81c2.35,-1.62,1.52,-2.81,1.27,-4.13c-0.31,-1.67,-2.1,-2.67,-3.67,-3.38c-4.71,-2.12,-12.87,-3.39,-12.76,-3.39c0.07,0,4.98,-10.4,9.11,-21.51c2.31,-6.2,6.61,-14,8.32,-19.22c2.07,-6.33,1.48,-9.18,1.48,-9.18c0,0,-2.93,0.14,-4.51,-1.61c-1.11,-1.23,-1.55,-3.73,-1.8,-5.67c-0.43,-3.43,-0.71,-5.11,0.37,-10.36c0.85,-4.16,5.63,-9.52,6.91,-13.83c2.11,-7.1,0.71,-12.39,0.71,-12.39l-32.67,0.05c0,0,0.53,-2.7,2.49,-4.99c1.48,-1.73,4.11,-2.68,6.05,-5.12c1.33,-1.67,2.14,-4.05,3.47,-5.85c1.34,-1.82,3.19,-3.05,4.34,-4.83c1.34,-2.08,0.77,-3.35,1.45,-5.09c0.53,-1.35,2.42,-3.24,2.7,-4.34c0.29,-1.17,-0.43,-1.91,-1.17,-2.68c-0.98,-1.02,-2.2,-2.05,-3.01,-3.82c-0.94,-2.07,-1.61,-4.31,-2.2,-6.11c-0.99,-3.03,1.02,-5.63,-1.27,-7.19c-2.27,-1.55,-5.41,-0.17,-9.15,0.53c-4.56,0.86,-9.57,1.28,-9.57,1.28c0,0,3.77,-12.65,4.56,-19.14c0.74,-6.06,0.12,-18.35,0.12,-18.35c0,0,-10.56,-2.7,-16.11,-4.54c-3.43,-1.14,-7.25,-2.78,-10.92,-4.04c-4.06,-1.4,-10.03,-1.5,-15.22,-2.99c-5.14,-1.47,-9.49,-4.32,-14.88,-6.03c-5.76,-1.82,-11.74,-2.5,-16.83,-4.19c-11.38,-3.77,-13.28,-4.73,-19.55,-7.9c-3.81,-1.93,-7.33,-6.51,-12.18,-9.48c-3.12,-1.92,-6.11,-4.47,-9.11,-6.06c-3.28,-1.74,-6.29,-2.19,-8.57,-3.08c-2.48,-0.97,-2.6,-2.2,-4.11,-2.65c-3.55,-1.07,-6.94,-0.79,-11.08,-0.45c-1.99,0.16,-4.31,0.05,-6.76,1.12c-2.68,1.17,-5.52,3.53,-8.48,4.18c-3.92,0.86,-7.51,0.49,-10.91,0.89c-5.79,0.67,-10.38,1.73,-10.38,1.73c0,0,-1.7,14.28,-1.53,20.54c0.07,2.45,0.44,5.49,2.36,6.05c3.43,1,4.78,-2.16,6.76,-3.42c1.76,-1.11,3.77,-3.46,5.9,-5.09c3.19,-2.43,3.54,-2.87,5.95,-3.51c2.22,-0.59,5,-1.17,7.22,-0.17c1.06,0.48,1.43,2.06,1.74,4.15c0.34,2.26,0.62,5.06,1.84,6.26c1.29,1.26,3.11,1.75,4.83,2.14c2.77,0.63,3.58,0.25,5.32,0.65c5.84,1.33,14.98,2.66,22.27,5.27c8.85,3.18,10.01,5.65,15.39,7.59c2.79,1,5.47,1.88,8.66,2.05c1.51,0.08,4.17,-0.54,6.27,-0.79c3.03,-0.36,3.67,-1.02,5.36,-0.42c4,1.5,6.8,8.97,11.7,11.15c4.04,1.79,13.18,2.35,13.18,2.35c0,0,6.33,1.74,9.13,3.76c5.62,4.07,10.01,10.44,14.64,16.53c2.57,4.04,5.35,5.55,5.88,14.17c0.58,9.6,1.07,22.11,0.17,30.55c-0.64,5.94,-1.83,6.48,-2.71,9.72c-0.4,1.45,-0.25,2.47,-1.16,4.35c-0.75,1.54,-2.13,2.41,-2.75,3.58c-1.11,2.1,1.4,3.78,-0.12,6.45c-0.83,1.46,-2.77,3.78,-4.31,5.13c-1.89,1.66,-2.58,1.63,-3.66,2.43c-2.88,2.11,-5.5,0,-8,6.61c-2.22,5.89,-1.6,14.2,-3.43,21.88c-1,4.2,-2.92,7.67,-4.1,11.19c-1.08,3.22,-1.1,5.16,-1.6,7.38c-0.53,2.39,-1.5,4.95,-1.5,4.95c0,0.11,-0.78,2.63,-1.51,5.46c-0.49,1.88,-1.36,4.12,-0.47,5.09c0.68,0.75,3.27,-0.93,5.53,-1.65c2.16,-0.69,2.82,-1,4.03,-0.4c2.49,1.23,0.72,2.01,2.38,4.24c0.82,1.1,2.73,3.38,4.91,5.45c1.89,1.81,4.03,3.39,5.28,4.83c3.36,3.86,3.36,5.54,3.36,5.54ZM330.96,141.87c0,0,15.83,0.65,20.01,4.96c1.71,1.77,0.91,5.81,-0.59,8.09c-1.58,2.39,-3.9,2.97,-3.89,2.99c0,0,-1.85,1.01,-3.01,3.21c-0.67,1.28,-0.36,3.57,-1.27,4.74c-1.68,2.16,-3.11,1.84,-4.92,3.76c0,0,-0.66,1.76,-2.13,3.66c-1.72,2.24,-3.64,4.54,-6.22,5.61c-4.67,1.95,-10.32,2.8,-15.15,0.85c-5.26,-2.12,-3.82,-7.01,-2.65,-10.27c1.1,-3.07,6.31,-1.86,7.71,-4.9c1.21,-2.64,-1.96,-5.93,-1.05,-8.71c2,-6.08,-0.07,0,13.16,-13.99ZM156.15,122.57c0,0,0.44,-6.94,-0.57,-9.45c-1.43,-3.57,-4.44,-3.08,-4.3,-3.04c0.13,0.04,-1.56,1.37,-2.36,5.64c-0.68,3.62,-0.47,10.29,-0.47,10.29c0,0,0.5,5.27,2.23,7.98c1.73,2.7,4.69,2.85,4.69,2.89c0,0.06,4.7,1.07,5.1, -6.15c0.1,-1.86,-4.31,-8.16,-4.31,-8.16ZM183.18,51.01c-0.43,-3.05,3.26,-4.26,4.79,-6.96c0.88,-1.54,2.18,-4.83,2.18,-4.83c0,0,2.09,-2.25,3.48,-2.75c1.34,-0.48,3.88,1.11,5.77,1.14c2.74,0.04,4.72,-1.31,4.72,-1.31c0,0,1.63,-1.83,3.11,-3.93c1.06,-1.5,1.86,-3.24,2.81,-4.04c1.1,-0.92,3.67,-0.93,3.67,-0.93c0,0,2.55,1.35,3.21,2.76c2.01,4.27,0.2,10.65,0.95,14.52c0.77,3.94,6.41,5.71,7.88,9.1c1.43,3.29,1.34,7.38,-0.11,10.01c-1.46,2.65,-4.94,1.57,-8.22,1.66c-5.47,0.15,-17.26,-0.48,-17.26,-0.48c0,0,-6.13,-4.06,-11.08,-8.96c-1.19,-1.18,-3.01,-2.7,-4.37,-3.87c-0.59,-0.51,-1.47,-0.57,-1.55,-1.14ZM213.82,11.69c-1.09,-0.53,-1.94,-0.03,-2.62,0.64c-0.41,0.41,-0.78,1.1,-0.59,1.72c0.53,1.73,2.51,2.37,3.79,1.09c1.11,-1.11,0.83,-2.76,-0.58,-3.45ZM320.82,7.08c0,0,-1.7,1.73,-3.26,2.36c-1.27,0.51,-2.38,-0.22,-2.96,0.95c-0.84,1.71,-1.96,4.71,-0.62,6.84c1.32,2.11,4.67,2.82,4.72,2.84c0.04,0.02,2.88,0.17,4.67,-0.95c2.13,-1.34,3.27,-3.99,3.27,-3.99c0,0,-0.18,-5.21,-1.77,-6.91c-1.02,-1.08,-4.05,-1.14,-4.05,-1.14Z" />
+  <path class="district-shape" data-district="3" data-name="District 3 (Southern)" id="district-3" fill="rgb(218, 106, 203)" stroke="rgb(0, 0, 0)" cursor="pointer" d="M 389.64 484.873 C 389.64 484.873 389.839 482.616 390.02 479.761 C 390.202 476.907 390.366 473.455 390.294 471.065 C 390.211 468.256 390.335 464.994 390.352 461.763 C 390.37 458.533 390.28 455.335 389.772 452.657 C 389.324 450.294 388.777 448.166 388.334 446.075 C 387.891 443.983 387.551 441.928 387.516 439.709 C 387.481 437.49 387.21 434.488 386.946 432.04 C 386.684 429.591 386.429 427.697 386.429 427.697 L 374.816 427.673 L 363.203 427.647 L 351.64 427.673 L 340.077 427.697 L 328.515 427.722 L 316.952 427.747 L 305.389 427.773 L 293.827 427.798 C 293.827 427.798 294.172 427.138 294.566 426.316 C 294.961 425.494 295.406 424.509 295.605 423.861 C 295.813 423.184 295.934 422.549 296.025 421.915 C 296.116 421.28 296.175 420.648 296.259 419.974 C 296.342 419.3 296.442 418.526 296.508 417.724 C 296.574 416.924 296.607 416.097 296.556 415.322 C 296.514 414.698 296.516 413.87 296.437 413.152 C 296.358 412.434 296.197 411.826 295.829 411.64 C 295.075 411.258 293.433 411.196 291.981 411.229 C 290.528 411.262 289.263 411.392 289.263 411.392 L 285.98 411.267 L 282.697 411.142 L 279.413 411.018 L 276.13 410.893 C 276.13 410.893 275.296 410.902 274.192 410.863 C 273.087 410.824 271.714 410.737 270.636 410.543 C 270.255 410.475 269.639 410.39 269.016 410.287 C 268.393 410.184 267.763 410.063 267.353 409.92 C 266.965 409.784 266.533 409.607 266.092 409.438 C 265.652 409.268 265.204 409.103 264.785 408.99 C 264.366 408.878 264.016 408.73 263.657 408.587 C 263.297 408.443 262.93 408.305 262.472 408.215 C 262.047 408.129 261.527 408.103 260.995 408.136 C 260.463 408.169 259.919 408.26 259.445 408.409 C 258.693 408.645 258.025 409.015 257.434 409.463 C 256.841 409.911 256.324 410.438 255.874 410.987 C 255.424 411.536 254.995 412.199 254.532 412.852 C 254.067 413.503 253.566 414.141 252.969 414.642 C 252.428 415.095 251.827 415.475 251.198 415.803 C 250.568 416.132 249.907 416.408 249.246 416.653 C 248.667 416.867 248.002 417.105 247.331 417.313 C 246.659 417.521 245.979 417.701 245.368 417.797 C 244.568 417.925 243.812 417.993 243.061 418.013 C 242.31 418.031 241.564 418 240.783 417.928 C 240.002 417.856 239.17 417.774 238.319 417.678 C 237.468 417.582 236.597 417.472 235.739 417.344 C 235.046 417.241 234.331 417.147 233.618 417.04 C 232.905 416.933 232.195 416.813 231.512 416.656 C 230.744 416.48 229.586 416.244 228.619 416.052 C 227.652 415.861 226.878 415.713 226.878 415.713 L 225.75 418.361 L 224.621 421.007 L 223.493 423.655 L 222.366 426.303 L 221.239 428.95 L 220.111 431.598 L 218.983 434.245 L 217.855 436.893 C 217.855 436.893 218.486 436.997 219.272 437.135 C 220.058 437.272 221 437.442 221.626 437.572 C 222.208 437.693 222.761 437.811 223.327 437.942 C 223.892 438.074 224.47 438.219 225.102 438.395 C 225.593 438.532 226.086 438.65 226.578 438.775 C 227.069 438.898 227.559 439.028 228.042 439.184 C 228.595 439.362 229.048 439.544 229.47 439.742 C 229.891 439.939 230.28 440.151 230.707 440.388 C 230.982 440.542 231.297 440.762 231.582 440.966 C 231.868 441.17 232.121 441.356 232.274 441.442 C 232.327 441.472 232.37 441.497 232.4 441.514 C 232.43 441.531 232.448 441.54 232.448 441.54 C 232.448 441.54 232.65 441.73 232.897 441.975 C 233.144 442.219 233.435 442.515 233.613 442.728 C 233.722 442.857 233.835 442.986 233.938 443.122 C 234.041 443.258 234.134 443.399 234.202 443.555 C 234.284 443.74 234.345 443.936 234.388 444.136 C 234.43 444.336 234.451 444.54 234.449 444.743 C 234.445 445.094 234.44 445.49 234.396 445.875 C 234.352 446.26 234.267 446.634 234.105 446.94 C 233.95 447.235 233.541 447.496 233.093 447.727 C 232.646 447.957 232.16 448.156 231.854 448.322 C 231.621 448.449 231.249 448.601 230.936 448.719 C 230.624 448.839 230.37 448.926 230.37 448.926 C 230.37 448.926 230.14 448.984 229.863 449.061 C 229.587 449.138 229.262 449.234 229.076 449.313 C 228.888 449.391 228.697 449.459 228.504 449.524 C 228.312 449.589 228.118 449.651 227.926 449.719 C 227.735 449.787 227.558 449.85 227.386 449.916 C 227.215 449.982 227.051 450.049 226.885 450.126 C 226.7 450.211 226.455 450.278 226.209 450.344 C 225.964 450.409 225.719 450.473 225.536 450.552 C 225.35 450.632 225.17 450.689 225.019 450.764 C 224.868 450.838 224.746 450.931 224.675 451.084 C 224.516 451.424 224.498 451.89 224.534 452.364 C 224.569 452.838 224.658 453.319 224.711 453.69 C 224.766 454.062 224.886 454.475 225.026 454.898 C 225.165 455.322 225.323 455.756 225.45 456.168 C 225.549 456.49 225.672 456.81 225.786 457.131 C 225.899 457.451 226.002 457.77 226.062 458.091 C 226.128 458.443 226.16 458.968 226.175 459.405 C 226.19 459.842 226.188 460.191 226.188 460.191 C 226.188 460.191 225.434 460.174 224.494 460.137 C 223.553 460.1 222.425 460.043 221.676 459.966 C 220.93 459.887 220.111 459.8 219.292 459.709 C 218.473 459.618 217.655 459.525 216.912 459.434 C 216.186 459.345 215.432 459.263 214.691 459.185 C 213.949 459.106 213.221 459.031 212.545 458.956 C 211.818 458.877 211.148 458.848 210.504 458.77 C 209.86 458.691 209.243 458.561 208.626 458.28 C 208.039 458.012 207.503 457.636 206.991 457.219 C 206.479 456.803 205.991 456.346 205.498 455.917 C 205.022 455.504 204.58 455.055 204.144 454.599 C 203.707 454.144 203.275 453.684 202.821 453.247 C 202.355 452.799 201.645 452.14 201.052 451.594 C 200.459 451.047 199.982 450.613 199.982 450.613 C 199.982 450.613 199.532 450.097 198.946 449.475 C 198.361 448.854 197.642 448.128 197.105 447.71 C 196.633 447.341 196.124 446.939 195.596 446.542 C 195.069 446.146 194.522 445.756 193.972 445.413 C 193.476 445.104 192.934 444.738 192.391 444.374 C 191.847 444.01 191.304 443.649 190.802 443.35 C 190.262 443.028 189.785 442.699 189.319 442.374 C 188.854 442.05 188.398 441.73 187.902 441.43 C 187.364 441.104 186.54 440.643 185.851 440.261 C 185.162 439.881 184.606 439.583 184.606 439.583 L 183.157 440.38 L 181.707 441.177 L 180.258 441.975 L 178.809 442.771 L 177.359 443.568 L 175.91 444.366 L 174.495 445.243 L 173.081 446.121 C 173.081 446.121 173.129 446.289 173.184 446.499 C 173.238 446.709 173.299 446.964 173.324 447.136 C 173.359 447.375 173.378 447.736 173.39 448.039 C 173.401 448.341 173.404 448.584 173.404 448.584 C 173.404 448.584 173.353 448.842 173.285 449.162 C 173.218 449.483 173.134 449.867 173.073 450.121 C 173.022 450.328 172.984 450.545 172.937 450.755 C 172.888 450.965 172.83 451.17 172.739 451.352 C 172.668 451.495 172.603 451.663 172.54 451.832 C 172.477 452.002 172.417 452.172 172.357 452.321 C 172.257 452.562 172.148 452.903 172.064 453.184 C 171.979 453.464 171.921 453.685 171.921 453.685 C 171.921 453.685 171.846 453.895 171.761 454.161 C 171.676 454.427 171.581 454.751 171.539 454.977 C 171.486 455.266 171.353 455.621 171.279 455.951 C 171.205 456.281 171.189 456.586 171.373 456.773 C 171.494 456.898 171.724 456.921 171.974 456.91 C 172.224 456.899 172.494 456.85 172.695 456.832 C 172.893 456.813 173.064 456.765 173.233 456.71 C 173.403 456.656 173.572 456.594 173.765 456.549 L 174.228 456.443 L 174.692 456.337 L 175.523 456.205 L 176.356 456.073 L 177.28 456.022 L 178.204 455.972 C 178.204 455.972 178.505 456.014 178.875 456.084 C 179.246 456.155 179.686 456.254 179.963 456.37 C 180.194 456.467 180.473 456.636 180.765 456.828 C 181.056 457.02 181.36 457.237 181.642 457.427 C 181.929 457.623 182.21 457.791 182.497 457.983 C 182.782 458.175 183.071 458.391 183.374 458.683 C 183.82 459.114 184.452 459.665 185.111 460.252 C 185.771 460.839 186.462 461.462 187.027 462.036 C 188.209 463.234 189.382 464.437 190.547 465.642 C 191.714 466.847 192.872 468.057 194.027 469.268 C 195.324 470.629 196.558 471.936 197.806 473.215 C 199.055 474.493 200.318 475.745 201.671 476.995 C 202.34 477.613 203.058 478.265 203.781 478.898 C 204.504 479.532 205.234 480.149 205.925 480.694 C 206.33 481.013 206.83 481.43 207.33 481.846 C 207.83 482.261 208.328 482.675 208.73 482.987 C 209.593 483.66 210.305 484.082 211.045 484.517 C 211.784 484.952 212.553 485.399 213.531 486.12 C 214.507 486.841 215.351 487.469 216.191 488.066 C 217.029 488.662 217.864 489.226 218.822 489.815 C 219.241 490.073 219.717 490.363 220.222 490.617 C 220.726 490.873 221.259 491.093 221.794 491.213 C 222.936 491.468 224.16 491.776 225.392 492.022 C 226.624 492.267 227.862 492.447 229.033 492.447 C 230.203 492.446 231.492 492.374 232.775 492.275 C 234.059 492.176 235.336 492.053 236.485 491.948 C 237.651 491.843 238.769 491.748 239.862 491.663 C 240.955 491.579 242.024 491.504 243.093 491.443 C 244.261 491.375 245.957 491.316 247.363 491.275 C 248.768 491.232 249.88 491.208 249.88 491.208 C 249.88 491.208 250.904 491.099 252.176 490.982 C 253.447 490.866 254.967 490.742 255.959 490.713 C 256.952 490.684 257.963 490.669 258.97 490.661 C 259.976 490.653 260.977 490.65 261.949 490.649 C 262.942 490.648 264.389 490.66 265.59 490.671 C 266.79 490.682 267.741 490.695 267.741 490.695 C 267.741 490.695 268.734 490.674 269.974 490.642 C 271.214 490.61 272.703 490.568 273.694 490.524 C 274.509 490.488 275.465 490.648 276.421 490.805 C 277.377 490.963 278.333 491.117 279.148 491.069 C 279.963 491.02 280.857 491.045 281.73 491.052 C 282.604 491.059 283.458 491.05 284.194 490.935 C 285 490.807 285.797 490.682 286.572 490.558 C 287.347 490.433 288.099 490.307 288.814 490.179 C 289.617 490.034 290.364 489.928 291.092 489.81 C 291.819 489.691 292.528 489.562 293.254 489.367 C 293.828 489.213 294.665 488.915 295.361 488.654 C 296.056 488.393 296.607 488.171 296.607 488.171 L 298.284 487.572 L 299.96 486.974 L 301.637 486.375 L 303.315 485.778 C 303.315 485.778 303.884 485.604 304.588 485.368 C 305.292 485.131 306.13 484.832 306.668 484.582 C 307.194 484.336 307.663 483.962 308.142 483.615 C 308.621 483.269 309.109 482.953 309.676 482.825 C 310.085 482.734 310.518 482.706 310.945 482.742 C 311.373 482.778 311.794 482.877 312.181 483.037 C 312.54 483.186 312.951 483.346 313.364 483.502 C 313.777 483.659 314.191 483.811 314.555 483.947 C 314.927 484.086 315.337 484.19 315.73 484.275 C 316.124 484.359 316.503 484.423 316.813 484.481 C 317.383 484.587 317.841 484.639 318.304 484.666 C 318.766 484.693 319.233 484.693 319.818 484.695 C 320.404 484.697 320.819 484.757 321.669 484.818 C 322.518 484.879 323.802 484.942 326.123 484.954 C 328.444 484.964 331.041 485.077 334.36 485.194 C 337.68 485.31 341.724 485.43 346.941 485.454 C 350.151 485.469 353.959 485.507 358.123 485.518 C 362.287 485.529 366.806 485.514 371.439 485.423 C 374.335 485.367 377.1 485.221 380.033 485.096 C 382.966 484.97 386.067 484.863 389.634 484.879 L 389.635 484.879 L 389.781 484.969 L 389.927 485.06" />
+            </svg>
+            
+            <div id="smart-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="glass-panel muni-panel" id="muni-panel">
+          <div class="flex-between">
+            <h4 class="title-minimal" id="muni-panel-title">Towns</h4>
+            <button class="btn-outline btn-sm" onclick="app.resetMap()">Reset Filter</button>
+          </div>
+          <div class="muni-grid" id="muni-grid"></div>
+        </div>
+
+      </div>
+      <div class="glass-panel w-100 flex-1" style="min-height: 400px;">
+          <div class="flex-between mb-md">
+            <h3 id="list-title" class="title-minimal">All Cagayan Products</h3>
+          </div>
+          <div class="products-list" id="product-grid">
+            </div>
+        </div>
+       </div>
+        <div id="about-part" class="about-section mt-lg pt-md">
+          <h2 class="title-minimal text-center mb-lg" style="font-size: 2.5rem;">About Cagayan Province</h2>
+
+          <div class="stats-grid mb-md">
+            <div class="stat-card glass-panel text-center">
+              <h3 class="stat-number">3</h3>
+              <p class="subtitle-minimal">Districts</p>
+            </div>
+            <div class="stat-card glass-panel text-center">
+              <h3 class="stat-number">28</h3>
+              <p class="subtitle-minimal">Municipalities</p>
+            </div>
+            <div class="stat-card glass-panel text-center">
+              <h3 class="stat-number" style="font-size: 4.5rem; line-height: 0.8;">∞</h3>
+              <p class="subtitle-minimal">Cultural Heritage</p>
+            </div>
+          </div>
+
+          <div class="glass-panel text-center p-lg about-text-card">
+            Cagayan is a province in the northeastern Philippines, known as the "Land of Smiling Beauty". Located in the Cagayan Valley region (Region II), it features a diverse landscape of mountains, rivers, and coastal areas. It is a major agricultural hub and a popular destination for eco-tourism, including caving, trekking, and fishing
+          </div>
+      
+    </section>
+
+    <section id="page-cart" class="page hidden">
+      <div class="glass-panel max-w-800 mx-auto">
+        <h2 class="title-minimal mb-lg">Shopping Cart</h2>
+        <div id="cart-items-container"></div>
+        <div class="cart-summary flex-between mt-lg border-top pt-md">
+          <h3 class="title-minimal">Total: ₱<span id="cart-total">0.00</span></h3>
+          <button class="btn-primary" onclick="app.navigate('checkout')">Proceed to Checkout</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-checkout" class="page hidden">
+      <div class="grid-container max-w-1000 mx-auto">
+        <div class="glass-panel">
+          <h2 class="title-minimal mb-md">Delivery Details</h2>
+          <form id="checkout-form">
+            <div class="input-group">
+              <textarea id="checkout-address" rows="3" required placeholder="Enter full delivery address..."></textarea>
+            </div>
+            <div class="input-group mt-md">
+              <label>Payment Method</label>
+              <div class="payment-options">
+                <label><input type="radio" name="payment" value="COD" checked> Cash on Delivery (COD)</label>
+                <label><input type="radio" name="payment" value="E-Wallet"> E-Wallet (GCash / Maya)</label>
+                <label><input type="radio" name="payment" value="Card"> Credit / Debit Card</label>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="glass-panel">
+          <h3 class="title-minimal mb-md">Order Summary</h3>
+          <div class="flex-between mb-sm"><p class="subtitle-minimal">Subtotal</p><p>₱<span id="checkout-subtotal">0.00</span></p></div>
+          <div class="flex-between mb-sm"><p class="subtitle-minimal">Shipping</p><p>₱50.00</p></div>
+          <div class="border-top pt-sm mt-md flex-between">
+            <h3 class="title-minimal">Total</h3>
+            <h3 class="title-minimal text-highlight">₱<span id="checkout-final-total">0.00</span></h3>
+          </div>
+          <button class="btn-primary w-100 mt-lg" onclick="app.placeOrder()">Place Order</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-tracking" class="page hidden">
+      <div class="glass-panel max-w-800 mx-auto">
+        <h2 class="title-minimal mb-lg">Order History</h2>
+        <div id="orders-container"></div>
+      </div>
+    </section>
+
+    <section id="page-profile" class="page hidden">
+      <div class="grid-container max-w-1000 mx-auto">
+        <div class="glass-panel">
+          <h2 class="title-minimal mb-md">Account Settings</h2>
+          <form id="profile-form">
+            <div class="input-group"><label>Full Name</label><input type="text" id="profile-name"></div>
+            <div class="input-group"><label>Phone Number</label><input type="text" id="profile-phone"></div>
+            <button type="button" class="btn-outline w-100 mt-sm" onclick="app.saveProfile()">Save Changes</button>
+          </form>
+          <div class="border-top mt-lg pt-md">
+            <button class="btn-outline w-100" style="color: #ef4444; border-color: #fca5a5;" onclick="app.logout()">Sign Out</button>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <h3 class="title-minimal mb-sm">My Purchases</h3>
+          <div class="purchase-grid mb-lg border-bottom pb-md">
+            <div class="purchase-btn" onclick="app.navigate('tracking')">To Pay</div>
+            <div class="purchase-btn" onclick="app.navigate('tracking')">To Ship</div>
+            <div class="purchase-btn" onclick="app.navigate('tracking')">To Receive</div>
+          </div>
+
+          <div id="artisan-application-area">
+            <h3 class="title-minimal mb-sm">Artisan Hub</h3>
+            <p class="subtitle-minimal mb-md">Become a verified seller on the platform.</p>
+            
+            <div id="application-status-none">
+              <button class="btn-primary w-100" onclick="app.showApplicationForm()">Apply as Artisan</button>
+            </div>
+            
+            <div id="application-status-pending" class="hidden">
+              <div class="status-badge status-pending w-100 text-center">Application under review by Administrator.</div>
+            </div>
+
+            <div id="application-form" class="hidden mt-md">
+              <form onsubmit="app.submitApplication(event)">
+                
+                <div class="input-group">
+                  <label>District</label>
+                  <select id="app-district" required onchange="app.updateAppMunicipalities()">
+                    <option value="" disabled selected>Select District...</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                  <label>Municipality</label>
+                  <select id="app-muni" required disabled>
+                    <option value="" disabled selected>Select District first...</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                  <label>Product Category</label>
+                  <input type="text" id="app-product" placeholder="e.g. Pottery, Sweets, Woodwork" required>
+                </div>
+                
+                <button type="submit" class="btn-primary w-100 mb-sm">Submit Application</button>
+                <button type="button" class="btn-outline w-100" onclick="app.hideApplicationForm()">Cancel</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-seller-dash" class="page hidden">
+      <div class="max-w-1000 mx-auto">
+        <h2 class="title-minimal mb-lg">Artisan Fulfillment Center (<span id="seller-muni-name"></span>)</h2>
+        <div class="grid-container mb-lg">
+          <div class="glass-panel text-center">
+            <h3 class="text-highlight" style="font-size: 2.5rem;" id="stat-revenue">₱0</h3>
+            <p class="subtitle-minimal">Total Revenue</p>
+          </div>
+          <div class="glass-panel text-center">
+            <h3 style="font-size: 2.5rem; color: #0f172a;" id="stat-orders">0</h3>
+            <p class="subtitle-minimal">Orders to Fulfill</p>
+          </div>
+        </div>
+        <div class="glass-panel">
+          <h3 class="title-minimal mb-md">Manage Customer Orders</h3>
+          <div id="seller-orders-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-seller-products" class="page hidden">
+      <div class="glass-panel max-w-800 mx-auto">
+        <div class="flex-between mb-lg">
+          <h2 class="title-minimal">My Catalog</h2>
+          <button class="btn-primary" onclick="app.showAddProductModal()">+ Add Product</button>
+        </div>
+        <div id="seller-products-list"></div>
+      </div>
+    </section>
+
+    <section id="page-admin-dash" class="page hidden">
+      <div class="max-w-1000 mx-auto">
+        <h2 class="title-minimal mb-lg text-highlight">System Administrator</h2>
+        <div class="glass-panel mb-lg">
+          <h3 class="title-minimal mb-md">Pending Artisan Applications</h3>
+          <div id="admin-applications-container"></div>
+        </div>
+        <div class="glass-panel">
+          <h3 class="title-minimal mb-md">Global Order Monitor</h3>
+          <div id="admin-orders-container"></div>
+        </div>
+      </div>
+
+      
+    </section>
+
+  </main>
+
+  <div id="add-product-modal" class="modal hidden">
+    <div class="glass-panel modal-content">
+      <span class="close-modal" onclick="app.hideAddProductModal()">✕</span>
+      <h2 class="title-minimal mb-md">Add New Product</h2>
+      <form onsubmit="app.submitNewProduct(event)">
+        <div class="input-group">
+          <label>Product Photo</label>
+          <input type="file" id="new-prod-img" accept="image/*" required>
+        </div>
+        <div class="input-group">
+          <label>Product Name</label>
+          <input type="text" id="new-prod-name" required>
+        </div>
+        <div class="grid-container" style="gap:1rem;">
+          <div class="input-group">
+            <label>Price (₱)</label>
+            <input type="number" id="new-prod-price" min="1" required>
+          </div>
+          <div class="input-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="new-prod-stock" min="1" required>
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Short Description</label>
+          <textarea id="new-prod-desc" rows="2" required></textarea>
+        </div>
+        <button type="submit" class="btn-primary w-100">Upload Product</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="product-modal" class="modal hidden">
+    <div class="glass-panel modal-content">
+      <span class="close-modal" onclick="app.closeModal()">✕</span>
+      <div class="modal-flex">
+        <div class="modal-img-container">
+          <img id="modal-img" src="" alt="Product Image">
+        </div>
+        <div class="modal-details w-100">
+          <div class="flex-between mb-sm">
+            <h2 id="modal-title" class="title-minimal"></h2>
+          </div>
+          <p class="subtitle-minimal mb-sm">From: <span id="modal-origin" style="font-weight: 600;"></span></p>
+          <p id="modal-desc" class="subtitle-minimal mb-md"></p>
+          <p class="subtitle-minimal mb-sm">Stock Available: <span id="modal-stock-display"></span></p>
+          <h3 class="title-minimal mb-md text-highlight">₱<span id="modal-price"></span></h3>
+          
+          <div class="quantity-selector mb-md">
+            <button onclick="app.updateModalQty(-1)">-</button>
+            <span id="modal-qty">1</span>
+            <button onclick="app.updateModalQty(1)">+</button>
+          </div>
+          
+          <div class="flex gap-1">
+            <button class="btn-outline flex-1" onclick="app.addToCartFromModal()">Add to Cart</button>
+            <button class="btn-primary flex-1" onclick="app.orderNowFromModal()">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="max-w-1000 mx-auto px-md">
+      <div class="footer-grid mb-lg">
+        
+        <div class="footer-col" style="padding-right: 2rem;">
+          <h3 class="title-minimal flex align-center gap-sm mb-md">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            Cagayan Province Heritage
+          </h3>
+          <p class="subtitle-minimal">Celebrating the rich cultural heritage and local products of Cagayan Province Region 2, Northern Luzon, Philippines.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="title-minimal mb-md">Region 2</h4>
+          <ul class="footer-links">
+            <li>3 Provinces</li>
+            <li>89 Municipalities</li>
+            <li>Gateway to Northern Luzon</li>
+            <li>Rich Agricultural Heritage</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="title-minimal mb-md">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a onclick="document.getElementById('product-grid').scrollIntoView({behavior: 'smooth'})">Explore</a></li>
+            <li><a onclick="document.getElementById('interactive-map').scrollIntoView({behavior: 'smooth', block: 'center'})">Provinces</a></li>
+            <li><a onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">About</a></li>
+          </ul>
+        </div>
+
+      </div>
+      
+      <div class="footer-bottom border-top pt-md pb-md text-center">
+        <p class="subtitle-minimal">© 2026 Cagayan Province Heritage. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <div id="add-product-modal" class="modal hidden">
+
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
+
+  <script src="app.js"></script>
+
+  
+</body>
+</html>
+
+</body>
+</html>
